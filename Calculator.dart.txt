@@ -1,0 +1,36 @@
+import 'dart:io';
+
+void main() {
+  print('Simple Calculator');
+
+  print('Enter first number:');
+  double num1 = double.parse(stdin.readLineSync()!);
+
+  print('Enter symbol (*, /, +, -):');
+  String sl = stdin.readLineSync()!;
+
+  print('Enter second number:');
+  double num2 = double.parse(stdin.readLineSync()!);
+
+  double result = 0;
+
+  if (sl == '+') {
+    result = num1 + num2;
+  } else if (sl == '-') {
+    result = num1 - num2;
+  } else if (sl == '*') {
+    result = num1 * num2;
+  } else if (sl == '/') {
+    if (num2 != 0) {
+      result = num1 / num2;
+    } else {
+      print('Error: Cannot divide in zero.');
+      return;
+    }
+  } else {
+    print('Invalid symbol.');
+    return;
+  }
+
+  print('Result: $result');
+}
